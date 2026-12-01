@@ -1,20 +1,17 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Github, Layers, MessageSquareCode } from 'lucide-react';
+import { ArrowUpRight, Github, Terminal } from 'lucide-react';
 import { FEATURED_PROJECTS, FeaturedProject } from '../data/portfolioData';
+import { ProjectDiagramPreview } from './ProjectDiagramPreview';
 
 interface ProjectsGridProps {
   onSelectProject: (project: FeaturedProject) => void;
-  onAskAiAboutProject: (project: FeaturedProject) => void;
 }
 
 type CategoryFilter = 'all' | 'fullstack' | 'ai-rag' | 'embedded';
 
-export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
-  onSelectProject,
-  onAskAiAboutProject,
-}) => {
+export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [cardViewMode, setCardViewMode] = useState<Record<string, 'schematic' | 'terminal'>>({});
 
   const filteredProjects =
     activeFilter === 'all'
@@ -23,35 +20,40 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
 
   const filterButtons: { id: CategoryFilter; label: string }[] = [
     { id: 'all', label: 'All Systems (4)' },
-    { id: 'fullstack', label: 'Full-Stack & Intelligence' },
+    { id: 'fullstack', label: 'Full-Stack' },
     { id: 'ai-rag', label: 'Agentic RAG' },
-    { id: 'embedded', label: 'Hardware & IoT' },
+    { id: 'embedded', label: 'Embedded & IoT' },
   ];
 
+  const toggleCardView = (id: string, mode: 'schematic' | 'terminal', e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCardViewMode((prev) => ({ ...prev, [id]: mode }));
+  };
+
   return (
-    <section id="projects" className="py-16 md:py-24 border-b border-zinc-900">
-      <div className="max-w-[1280px] mx-auto px-6">
+    <section id="projects" className="py-16 md:py-24 border-b border-[#27272a]">
+      <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header + Interactive Filter Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <div className="text-xs font-mono text-zinc-400 mb-2">
-              <span>Selected Engineering Works</span>
+              <span>Featured Engineering Builds</span>
               <span aria-hidden="true"> · </span>
-              <span>2025 – 2026</span>
+              <span className="tabular-nums">2025 – 2026</span>
             </div>
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100"
               style={{ textWrap: 'balance' }}
             >
-              Featured Systems &amp; Builds
+              Production Systems &amp; Hardware
             </h2>
           </div>
 
-          {/* Interactive Filter Controls (Functional Buttons) */}
+          {/* Interactive Filter Controls */}
           <div
             role="tablist"
-            aria-label="Filter projects by engineering domain"
-            className="flex flex-wrap items-center gap-1 p-1 bg-zinc-900/90 border border-zinc-800 rounded-xl self-start md:self-auto"
+            aria-label="Filter projects by domain"
+            className="flex flex-wrap items-center gap-1 p-1 bg-zinc-900/80 border border-[#27272a] rounded-lg self-start md:self-auto"
           >
             {filterButtons.map((btn) => {
               const isActive = activeFilter === btn.id;
@@ -62,9 +64,9 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(btn.id)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-zinc-100 text-zinc-950 font-semibold shadow-xs'
+                      ? 'bg-zinc-100 text-zinc-950 font-semibold'
                       : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
@@ -75,99 +77,100 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
           </div>
         </div>
 
-        {/* Dynamic Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Clean 2-Column Bento Grid for Featured Projects */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredProjects.map((project) => {
-            const isWide = project.span === 'wide' && activeFilter === 'all';
-            const imgFailed = failedImages[project.id];
+            const currentMode = cardViewMode[project.id] ?? 'schematic';
 
             return (
               <article
                 key={project.id}
-                className={`group bg-zinc-950/80 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col justify-between transition-colors duration-150 ${
-                  isWide ? 'lg:col-span-2' : 'lg:col-span-1'
-                }`}
+                className="group bg-[#09090b] border border-[#27272a] hover:border-zinc-700 rounded-xl overflow-hidden flex flex-col justify-between transition-colors duration-150"
               >
                 <div>
-                  {/* Media Container — Clicking opens Fullscreen Lightbox & Architecture Modal */}
-                  <div
-                    onClick={() => onSelectProject(project)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onSelectProject(project);
-                      }
-                    }}
-                    aria-label={`Inspect architecture and high-resolution diagram for ${project.title}`}
-                    className={`relative w-full overflow-hidden bg-zinc-900 border-b border-zinc-800/80 cursor-pointer ${
-                      isWide ? 'aspect-[16/9] max-h-[340px]' : 'aspect-[4/3] max-h-[260px]'
-                    }`}
-                  >
-                    {!imgFailed ? (
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt}
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [project.id]: true }))
+                  {/* Interactive CSS/SVG System Architecture Diagram or Telemetry Terminal Preview */}
+                  <div className="relative h-[230px] w-full border-b border-[#27272a] bg-[#09090b]">
+                    <div
+                      onClick={() => onSelectProject(project)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectProject(project);
                         }
-                        className="w-full h-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.02]"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black flex flex-col items-center justify-center p-6 text-center">
-                        <Layers className="w-8 h-8 text-blue-400 mb-2" />
-                        <span className="font-display text-base font-semibold text-zinc-200">
-                          {project.title}
-                        </span>
-                        <span className="font-mono text-xs text-zinc-400 mt-1">
-                          {project.metricValue}
-                        </span>
-                      </div>
-                    )}
+                      }}
+                      aria-label={`Open architecture deep-dive for ${project.title}`}
+                      className="w-full h-full cursor-pointer"
+                    >
+                      <ProjectDiagramPreview project={project} mode={currentMode} />
+                    </div>
 
-                    {/* Measured Gradient Scrim for Bottom Metadata Bar */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-6 py-4 flex items-center justify-between">
-                      <div className="text-xs font-mono text-zinc-300">
-                        <span>{project.index}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span>{project.categoryLabel}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="tabular-nums">{project.year}</span>
-                      </div>
-                      <span className="text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors whitespace-nowrap shrink-0">
-                        Inspect Architecture →
-                      </span>
+                    {/* Schematic / Terminal Mode Toggle in Top-Right Corner */}
+                    <div className="absolute top-3.5 right-4 z-20 flex items-center gap-1 bg-zinc-950/90 border border-[#27272a] rounded-md p-0.5">
+                      <button
+                        type="button"
+                        onClick={(e) => toggleCardView(project.id, 'schematic', e)}
+                        className={`px-2 py-0.5 text-[10px] font-mono rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          currentMode === 'schematic'
+                            ? 'bg-zinc-200 text-zinc-950 font-semibold'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        SVG Diagram
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => toggleCardView(project.id, 'terminal', e)}
+                        className={`px-2 py-0.5 text-[10px] font-mono rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          currentMode === 'terminal'
+                            ? 'bg-zinc-200 text-zinc-950 font-semibold'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        Telemetry
+                      </button>
                     </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-6 sm:p-8">
-                    {/* Title & Subtitle */}
-                    <div className="mb-4">
-                      <h3 className="font-display text-2xl font-bold text-white tracking-tight mb-1">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm font-medium text-zinc-300">{project.subtitle}</p>
+                  {/* Card Content Body */}
+                  <div className="p-6 sm:p-7">
+                    {/* Unboxed Metadata Line */}
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono text-zinc-500 mb-2">
+                      <div>
+                        <span className="text-zinc-300">{project.index}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>{project.categoryLabel}</span>
+                      </div>
+                      <span className="tabular-nums">{project.year}</span>
                     </div>
 
-                    {/* Concise Summary */}
-                    <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                    {/* Title & Subtitle */}
+                    <div className="mb-3">
+                      <h3 className="font-display text-xl font-bold text-zinc-100 tracking-tight mb-0.5">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-medium text-zinc-400">
+                        {project.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Summary */}
+                    <p className="text-sm text-zinc-400 leading-relaxed mb-5">
                       {project.summary}
                     </p>
 
                     {/* Architecture Highlights */}
-                    <div className="space-y-2.5 mb-6 pt-5 border-t border-zinc-800/80">
-                      <div className="text-xs font-mono text-zinc-400">
+                    <div className="space-y-2 mb-5 pt-4 border-t border-[#27272a]">
+                      <div className="text-[11px] font-mono text-zinc-500">
                         <span>Architecture Highlights</span>
                         <span aria-hidden="true"> · </span>
                         <span className="text-zinc-300">{project.metricValue}</span>
                       </div>
-                      <ul className="space-y-2 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+                      <ul className="space-y-1.5 text-xs text-zinc-300 leading-relaxed">
                         {project.architectureHighlights.map((highlight, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
-                            <span className="font-mono text-blue-400 select-none shrink-0 tabular-nums">
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="font-mono text-zinc-500 select-none shrink-0 tabular-nums">
                               0{idx + 1}.
                             </span>
                             <span>{highlight}</span>
@@ -176,10 +179,9 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                       </ul>
                     </div>
 
-                    {/* Zero-Pill Tech Stack Metadata: Clean unboxed text with typographic separators */}
-                    <div className="pt-4 border-t border-zinc-800/60">
+                    {/* Unboxed JetBrains Mono Tech Stack */}
+                    <div className="pt-4 border-t border-[#27272a]">
                       <div className="text-xs font-mono text-zinc-400 leading-relaxed">
-                        <span className="text-zinc-500">Stack: </span>
                         {project.techStack.map((tech, idx) => (
                           <React.Fragment key={tech}>
                             <span className="text-zinc-200">{tech}</span>
@@ -195,8 +197,8 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className="px-6 sm:px-8 py-4 bg-zinc-900/40 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+                {/* Card Footer */}
+                <div className="px-6 sm:px-7 py-3.5 bg-zinc-950 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-4">
                     <a
                       href={project.githubUrl}
@@ -205,8 +207,8 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
                     >
                       <Github className="w-3.5 h-3.5" />
-                      <span>Source Code</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                      <span>Repository</span>
+                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
                     </a>
 
                     <span aria-hidden="true" className="text-zinc-700">
@@ -219,29 +221,19 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Live Deployment</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                      <span>Live / Docs</span>
+                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
                     </a>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onAskAiAboutProject(project)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <MessageSquareCode className="w-3.5 h-3.5 text-blue-400" />
-                      <span>Ask AI</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>System Specs</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Terminal className="w-3.5 h-3.5 text-zinc-400" />
+                    <span>Architecture Specs</span>
+                  </button>
                 </div>
               </article>
             );

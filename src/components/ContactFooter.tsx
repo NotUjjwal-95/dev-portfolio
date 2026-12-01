@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Code2, Copy, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, Code2, Copy, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
 
 interface ContactFooterProps {
-  onOpenAiDrawer: (initialQuestion?: string) => void;
+  onOpenResumeModal: () => void;
 }
 
-export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAiDrawer }) => {
+export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResumeModal }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -15,7 +15,6 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAiDrawer }) 
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback copy method for restricted iframe clipboard permissions
       const textarea = document.createElement('textarea');
       textarea.value = PROFILE_DATA.email;
       textarea.style.position = 'fixed';
@@ -30,81 +29,74 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenAiDrawer }) 
   };
 
   return (
-    <footer id="contact" className="pt-16 pb-24 md:py-24 bg-[#050505]">
-      <div className="max-w-[1280px] mx-auto px-6">
-        <div className="bg-zinc-950/90 border border-zinc-800/90 rounded-2xl p-8 sm:p-12">
+    <footer id="contact" className="py-16 md:py-24 bg-[#09090b]">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-7 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start justify-between">
             <div className="lg:col-span-7">
-              <div className="text-xs font-mono text-zinc-400 mb-3">
+              <div className="text-xs font-mono text-zinc-400 mb-2.5">
                 <span>Direct Contact</span>
                 <span aria-hidden="true"> · </span>
-                <span>Available for Engineering Roles &amp; Collaborations</span>
+                <span>Open to Full-Stack, AI &amp; Systems Engineering Roles</span>
               </div>
               <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4"
+                className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100 mb-3"
                 style={{ textWrap: 'balance' }}
               >
-                Building across Full-Stack, Agentic AI &amp; Embedded Systems.
+                Ready to ship across Full-Stack, Agentic AI &amp; Embedded Hardware.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-[60ch]">
-                Whether you are hiring for a Full-Stack AI Engineer, RAG Systems Architect, or
-                Embedded Software role, reach out directly or query the portfolio AI assistant
-                for instant technical context.
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-[58ch]">
+                Copy my email below for direct engineering inquiries, internship or full-time
+                opportunities, or technical collaborations.
               </p>
             </div>
 
-            {/* Copy-to-Clipboard Email Action & Quick AI Prompt */}
+            {/* One-Click Copy-to-Clipboard Email & Resume Action */}
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-center">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address to clipboard"
-                  className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-mono font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/90 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Mail className="w-4 h-4 text-blue-400" />
-                  <span>{PROFILE_DATA.email}</span>
-                  {copied ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-emerald-400 ml-1">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Copied</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-sans text-zinc-400 ml-1">
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </span>
-                  )}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address to clipboard"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 text-xs sm:text-sm font-mono font-medium text-zinc-100 bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Mail className="w-4 h-4 text-zinc-400" />
+                <span>{PROFILE_DATA.email}</span>
+                {copied ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-emerald-400 ml-1">
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Copied</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-xs font-sans text-zinc-400 ml-1">
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </span>
+                )}
+              </button>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:text-white bg-zinc-900/60 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900/50 hover:bg-zinc-900 border border-[#27272a] rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Open Email Client</span>
+                  <span>Send Email</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
 
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenAiDrawer(
-                      'Draft a quick summary of why Ujjwal Tyagi is an ideal candidate for our engineering team.'
-                    )
-                  }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={onOpenResumeModal}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ask AI Assistant</span>
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>View Resume</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Direct Links & Copyright Bar */}
-          <div className="mt-10 pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
+          {/* Direct Social Links & Minimalist Copyright */}
+          <div className="mt-8 pt-6 border-t border-[#27272a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
             <div className="flex flex-wrap items-center gap-6">
               <a
                 href={PROFILE_DATA.links.github}
