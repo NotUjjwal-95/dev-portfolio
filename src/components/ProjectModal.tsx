@@ -139,29 +139,33 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
         </div>
 
-        {/* Modal Footer */}
+        {/* Modal Footer — Conditionally render GitHub / Live Demo buttons */}
         <div className="px-6 sm:px-8 py-4 bg-zinc-950 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-md transition-colors whitespace-nowrap shrink-0"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>View GitHub Repository</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>View GitHub Repository</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
 
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-md transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Live Deployment / Docs</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
 
           <span className="text-xs font-mono text-zinc-500">

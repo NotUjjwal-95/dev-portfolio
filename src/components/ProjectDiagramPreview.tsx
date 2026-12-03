@@ -115,7 +115,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               SHA-256 Verifier
             </text>
             <text x="206" y="80" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              digest: 8f9d2a...09c3
+              Canonical Digest
             </text>
             <rect x="206" y="90" width="116" height="16" rx="3" fill="#09090b" stroke="#27272a" />
             <text x="214" y="101" fill="#d4d4d8" fontSize="8" fontFamily="JetBrains Mono, monospace">
@@ -140,7 +140,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               · Audit Trail Locked
             </text>
             <text x="390" y="114" fill="#e4e4e7" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              rel_2026_04_v3
+              Verified Snapshot
             </text>
           </svg>
         )}
@@ -161,7 +161,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               Decomposer
             </text>
             <text x="18" y="95" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              3 parallel hops
+              Multi-hop planner
             </text>
 
             {/* Split paths to Dense & BM25 */}
@@ -174,7 +174,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               Dense Vector
             </text>
             <text x="174" y="51" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              HNSW Cosine Top-K
+              Semantic Embeddings
             </text>
 
             <rect x="164" y="88" width="112" height="44" rx="6" fill="#121215" stroke="#27272a" />
@@ -197,7 +197,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               + Cross-Encoder
             </text>
             <text x="322" y="92" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              P95 &lt; 420ms
+              Reranked Context
             </text>
 
             <path d="M418 75 H436" stroke="#a1a1aa" strokeWidth="1.2" />
@@ -248,7 +248,6 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
             <text x="196" y="46" fill="#fafafa" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">
               Competency Matrix
             </text>
-            {/* Mini horizontal bars */}
             <text x="196" y="66" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
               SYSTEMS
             </text>
@@ -268,7 +267,7 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
             <rect x="246" y="95" width="73" height="7" rx="2" fill="#e4e4e7" />
 
             <text x="196" y="117" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              pg_matview :: 18.4ms
+              PostgreSQL Signal Views
             </text>
 
             <path d="M338 75 H378" stroke="#71717a" strokeWidth="1.2" />
@@ -276,13 +275,13 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
             {/* Right: Faceted Console */}
             <rect x="378" y="34" width="134" height="82" rx="8" fill="#121215" stroke="#3f3f46" />
             <text x="392" y="56" fill="#fafafa" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-              Discovery Index
+              DEVSCOUT-V2
             </text>
             <text x="392" y="74" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
               Verifiable Builders
             </text>
             <text x="392" y="90" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              1,480+ Indexed Repos
+              Code Artifact Graph
             </text>
             <text x="392" y="104" fill="#e4e4e7" fontSize="8" fontFamily="JetBrains Mono, monospace">
               Zero Keyword Noise
@@ -297,24 +296,27 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Left: Ultrasonic + Servo Gimbal */}
-            <rect x="8" y="26" width="124" height="98" rx="8" fill="#121215" stroke="#27272a" />
-            <text x="20" y="48" fill="#fafafa" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-              180° Sensor Array
+            {/* Left: Sensors & L298N */}
+            <rect x="8" y="22" width="128" height="106" rx="8" fill="#121215" stroke="#27272a" />
+            <text x="18" y="42" fill="#fafafa" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+              WALL-E Peripherals
             </text>
-            <text x="20" y="66" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              HC-SR04 Ultrasonic
+            <text x="18" y="59" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
+              · L298N Motor Driver
             </text>
-            <text x="20" y="82" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              SG90 Servo Gimbal
+            <text x="18" y="74" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
+              · 4x IR Sensors
             </text>
-            <text x="20" y="104" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              Polar Obstacle Sweep
+            <text x="18" y="89" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
+              · 2x Ultrasonic
+            </text>
+            <text x="18" y="104" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
+              · Servo Gimbal
             </text>
 
-            <path d="M132 75 H166" stroke="#71717a" strokeWidth="1.2" />
+            <path d="M136 75 H166" stroke="#71717a" strokeWidth="1.2" />
 
-            {/* Center-Left: Arduino UNO */}
+            {/* Center: Arduino UNO */}
             <rect x="166" y="26" width="136" height="98" rx="8" fill="#18181b" stroke="#52525b" strokeWidth="1.25" />
             <text x="178" y="48" fill="#fafafa" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">
               Arduino UNO
@@ -323,13 +325,13 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
               ATmega328P Real-Time
             </text>
             <text x="178" y="82" fill="#d4d4d8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              · Echo Pulse Timer
+              · Sensor Polling Loop
             </text>
             <text x="178" y="96" fill="#d4d4d8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              · 4WD PWM Bridge
+              · L298N PWM Drive
             </text>
             <text x="178" y="112" fill="#a1a1aa" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              Deterministic Loop
+              Obstacle State Machine
             </text>
 
             {/* UART Bridge */}
@@ -338,26 +340,26 @@ export const ProjectDiagramPreview: React.FC<ProjectDiagramPreviewProps> = ({
             <text x="311" y="60" fill="#e4e4e7" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
               UART 115200
             </text>
-            <text x="313" y="98" fill="#71717a" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
-              CRC Packet
+            <text x="311" y="98" fill="#71717a" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
+              Serial Bridge
             </text>
 
-            {/* Right: ESP32 Telemetry */}
+            {/* Right: ESP32 Dev Module */}
             <rect x="372" y="26" width="140" height="98" rx="8" fill="#121215" stroke="#3f3f46" />
-            <text x="384" y="48" fill="#fafafa" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-              ESP32 Dual-Core
+            <text x="384" y="48" fill="#fafafa" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+              ESP32 Dev Module
             </text>
             <text x="384" y="63" fill="#71717a" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              Telemetry Co-Processor
+              Wi-Fi &amp; Telemetry SoC
             </text>
             <text x="384" y="82" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              · FreeRTOS Tasks
+              · Blynk IoT Control
             </text>
             <text x="384" y="96" fill="#a1a1aa" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-              · 20Hz Wi-Fi Stream
+              · Live Telemetry Sink
             </text>
             <text x="384" y="112" fill="#e4e4e7" fontSize="8" fontFamily="JetBrains Mono, monospace">
-              Polar Radar Uplink
+              Remote Override Link
             </text>
           </svg>
         )}

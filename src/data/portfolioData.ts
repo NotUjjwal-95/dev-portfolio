@@ -18,8 +18,8 @@ export interface FeaturedProject {
   architecturePipeline: ProjectArchitectureStep[];
   metricLabel: string;
   metricValue: string;
-  githubUrl: string;
-  liveUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   verificationNote: string;
   terminalSnippet: {
     header: string;
@@ -44,35 +44,35 @@ export const PROFILE_DATA = {
   name: 'Ujjwal Tyagi',
   headline: 'B.Tech CSE (AI) | Full-Stack, AI Agents & Embedded Systems',
   heroTitle: 'Architecting verifiable full-stack platforms, agentic RAG pipelines, and autonomous hardware.',
-  bio: 'Computer Science & Engineering (Artificial Intelligence) undergraduate building across the full compute stack—from cryptographic project handover systems and multi-stage retrieval agents to bare-metal ESP32 + Arduino UNO telemetry rovers.',
+  bio: 'Computer Science & Engineering (Artificial Intelligence) undergraduate at KIET Deemed to be University building across the full compute stack—from cryptographic project handover systems and multi-stage retrieval agents to bare-metal ESP32 + Arduino UNO autonomous telemetry rovers.',
   email: 'ujjwaltyagi660@gmail.com',
   location: 'India · Open to Full-Stack, AI Engineering & Systems Roles',
-  degree: 'B.Tech in Computer Science & Engineering (Artificial Intelligence)',
+  degree: 'B.Tech in Computer Science & Engineering (Artificial Intelligence) · KIET Deemed to be University',
   links: {
-    github: 'https://github.com/ujjwaltyagi',
-    linkedin: 'https://linkedin.com/in/ujjwaltyagi',
-    leetcode: 'https://leetcode.com/u/ujjwaltyagi',
+    github: 'https://github.com/notujjwal-kiet',
+    linkedin: 'https://linkedin.com/in/notujjwal-kiet',
+    leetcode: 'https://leetcode.com/u/notujjwal-kiet',
   },
   metrics: [
     {
       value: '04',
-      unit: 'Core Systems Shipped',
+      unit: 'Core Systems',
       context: 'Knowledge graphs, hybrid RAG, dev discovery & dual-MCU robotics',
     },
     {
       value: 'SHA-256',
-      unit: 'Snapshot Verification',
-      context: 'Deterministic canonical state digests in Chronicle',
+      unit: 'Canonical Digests',
+      context: 'Deterministic snapshot state verification in Chronicle',
     },
     {
-      value: '< 420ms',
-      unit: 'Hybrid Retrieval P95',
-      context: 'Dense + BM25 RRF & cross-encoder reranking in UDBHAV',
+      value: 'Hybrid RRF',
+      unit: 'RRF + Reranking',
+      context: 'Dense + BM25 Reciprocal Rank Fusion & cross-encoder scoring',
     },
     {
       value: '115200',
       unit: 'Baud UART Bridge',
-      context: 'Framed serial telemetry between Arduino UNO & ESP32',
+      context: 'Framed serial telemetry between Arduino UNO & ESP32 Dev Module',
     },
   ],
 };
@@ -112,17 +112,16 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     metricLabel: 'Integrity Protocol',
-    metricValue: 'SHA-256 Verified Snapshots',
-    githubUrl: 'https://github.com/ujjwaltyagi/chronicle',
-    liveUrl: 'https://chronicle-handover.pages.dev',
+    metricValue: 'SHA-256 Canonical Digests',
+    githubUrl: 'https://github.com/notujjwal-kiet',
     verificationNote: 'Deterministic canonical serialization with SHA-256 digest verification.',
     terminalSnippet: {
       header: 'chronicle/verify-snapshot.ts',
       lines: [
-        { label: 'SNAPSHOT_ID', value: 'rel_2026_04_handover_v3' },
-        { label: 'CANONICAL_NODES', value: '142 ADR + 38 schema specs' },
-        { label: 'SHA256_DIGEST', value: '8f9d2a7c...e41b09c3 [MATCH]', accent: true },
-        { label: 'RLS_POLICY', value: 'tenant_isolation :: enforced' },
+        { label: 'SNAPSHOT_STATE', value: 'Canonical JSON Tree + ADR Graph' },
+        { label: 'HASH_ALGORITHM', value: 'SHA-256 Deterministic Digest' },
+        { label: 'INTEGRITY_CHECK', value: 'Snapshot Hash Verified [MATCH]', accent: true },
+        { label: 'RLS_POLICY', value: 'Supabase PostgreSQL Tenant Isolation' },
       ],
     },
   },
@@ -150,8 +149,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
       {
         layer: 'Hybrid Retrieval & Reranking',
-        specification: 'Dense + BM25 RRF (k=60) · Cross-Encoder Scoring',
-        detail: 'Retrieves top-K candidates across modalities and re-scores relevance prior to context window injection.',
+        specification: 'Dense + BM25 RRF · Cross-Encoder Scoring',
+        detail: 'Retrieves candidate chunks across dense and lexical modalities and re-scores relevance prior to context window injection.',
       },
       {
         layer: 'Agentic Synthesis Loop',
@@ -160,17 +159,16 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     metricLabel: 'Retrieval Pipeline',
-    metricValue: 'Hybrid RRF + Cross-Encoder',
-    githubUrl: 'https://github.com/ujjwaltyagi/udbhav-rag',
-    liveUrl: 'https://udbhav-rag.pages.dev',
+    metricValue: 'Hybrid RRF + Reranking',
+    githubUrl: 'https://github.com/notujjwal-kiet',
     verificationNote: 'Claim-to-chunk citation grounding with multi-hop query decomposition.',
     terminalSnippet: {
-      header: 'udbhav/retrieval_trace.log',
+      header: 'udbhav/retrieval_pipeline.py',
       lines: [
-        { label: 'QUERY_DECOMP', value: '3 sub-queries dispatched (parallel)' },
-        { label: 'HYBRID_RRF', value: 'Dense(top-24) ⊕ BM25(top-24) -> k=60' },
-        { label: 'CROSS_ENCODER', value: 'ms-marco-MiniLM :: top-5 reranked', accent: true },
-        { label: 'GROUNDING', value: '5/5 claims linked to source chunks' },
+        { label: 'QUERY_PLANNER', value: 'Multi-hop sub-query decomposition' },
+        { label: 'HYBRID_FUSION', value: 'Dense Vector ⊕ Sparse BM25 (RRF)' },
+        { label: 'RERANK_STAGE', value: 'Cross-Encoder relevance scoring', accent: true },
+        { label: 'GROUNDING', value: 'Inline claim-to-chunk citation guard' },
       ],
     },
   },
@@ -181,14 +179,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     subtitle: 'Developer Discovery & Engineering Intelligence Platform',
     category: 'fullstack',
     categoryLabel: 'Developer Intelligence',
-    year: '2025',
+    year: '2026',
     summary:
       'High-signal engineering discovery engine that evaluates real repository architecture, commit velocity patterns, and domain specialization to surface builders based on verifiable code artifacts rather than keyword resumes.',
     techStack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'FastAPI', 'GraphQL'],
     architectureHighlights: [
       'Multi-signal repository analyzer parses language AST distributions, dependency depth, and maintenance consistency.',
-      'Low-latency faceted search index supporting real-time filtering across systems, AI/ML, and full-stack vectors.',
-      'Interactive engineering topology profiles comparing architectural footprint and shipping cadence.',
+      'Faceted search architecture supporting filtering across systems, AI/ML, and full-stack engineering vectors.',
+      'Interactive engineering topology profiles comparing architectural footprint and project shipping cadence.',
     ],
     architecturePipeline: [
       {
@@ -198,7 +196,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
       {
         layer: 'Competency Vector Engine',
-        specification: 'PostgreSQL Materialized Views · Signal Scoring',
+        specification: 'PostgreSQL Relational Views · Signal Scoring',
         detail: 'Distills raw repository activity into domain specialization signatures across AI, systems, and web stacks.',
       },
       {
@@ -209,64 +207,70 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     metricLabel: 'Signal Source',
     metricValue: 'Verifiable Code Artifacts',
-    githubUrl: 'https://github.com/ujjwaltyagi/devscout',
-    liveUrl: 'https://devscout-intel.pages.dev',
-    verificationNote: 'Indexes multi-repository commit topologies and language AST matrices.',
+    githubUrl: 'https://github.com/notujjwal-kiet/DEVSCOUT-V2',
+    verificationNote: 'Evaluates multi-repository commit topologies and language AST distributions.',
     terminalSnippet: {
-      header: 'devscout/indexer-matrix.sql',
+      header: 'devscout/artifact-analyzer.ts',
       lines: [
-        { label: 'REPOS_ANALYZED', value: '1,480 repositories · AST parsed' },
-        { label: 'VECTOR_AXES', value: '[Systems: 0.91, AI_RAG: 0.94, Web: 0.96]' },
-        { label: 'QUERY_LATENCY', value: '18.4ms via pg_matview index', accent: true },
-        { label: 'SIGNAL_RATIO', value: 'Artifact-verified (zero keyword fluff)' },
+        { label: 'INGEST_SOURCE', value: 'GitHub GraphQL + REST Artifact Worker' },
+        { label: 'VECTOR_AXES', value: 'Systems · AI/RAG · Full-Stack Signals' },
+        { label: 'INDEX_ENGINE', value: 'PostgreSQL Faceted Competency Views', accent: true },
+        { label: 'SIGNAL_RATIO', value: 'Artifact-verified repository analysis' },
       ],
     },
   },
   {
     id: 'hardware-iot-rover',
     index: '04',
-    title: 'ESP32 + Arduino Rover',
-    subtitle: 'Dual-MCU Serial Telemetry & Autonomous Ultrasonic/Servo Rover',
+    title: 'WALL-E — Dual-MCU Autonomous Rover & Telemetry System',
+    subtitle: 'Arduino UNO + ESP32 Dev Module, L298N Drive, Multi-Sensor Array & Blynk Control',
     category: 'embedded',
     categoryLabel: 'Embedded Systems & Robotics',
-    year: '2025',
+    year: '2026',
     summary:
-      'Dual-microcontroller autonomous rover pairing an Arduino UNO real-time motor and sensor control loop with an ESP32 Wi-Fi telemetry co-processor over a framed UART serial bridge, featuring a 180° servo-actuated ultrasonic spatial scanner.',
-    techStack: ['Embedded C++', 'ESP32', 'Arduino UNO', 'UART 115200', 'Ultrasonic HC-SR04', 'PWM Servo'],
+      'Dual-microcontroller autonomous rover pairing an Arduino UNO real-time motor and sensor control loop with an ESP32 Dev Module over a 115200-baud UART serial bridge, equipped with an L298N motor driver, 4 IR sensors, 2 ultrasonic sensors, a servo gimbal scanner, and Blynk wireless telemetry and remote override.',
+    techStack: [
+      'Embedded C++',
+      'Arduino UNO',
+      'ESP32 Dev Module',
+      'L298N Motor Driver',
+      '4x IR + 2x Ultrasonic',
+      'Servo Gimbal',
+      'Blynk IoT',
+    ],
     architectureHighlights: [
-      'Split-controller architecture: Arduino UNO runs hard real-time PWM drive and ultrasonic echo timing; ESP32 handles telemetry.',
-      '180-degree micro-servo gimbal sweeps an HC-SR04 array to construct a local polar obstacle clearance map.',
-      'Framed UART serial protocol (115200 baud) with XOR checksum validation streaming live kinematics packets.',
+      'Split-controller architecture: Arduino UNO drives the L298N H-Bridge, 4 IR sensors, 2 HC-SR04 ultrasonic sensors, and servo gimbal while the ESP32 Dev Module manages Wi-Fi telemetry and Blynk cloud control.',
+      'Servo-mounted ultrasonic spatial scanner works alongside 4 perimeter IR sensors and a secondary ultrasonic unit for obstacle avoidance and edge detection.',
+      'Framed 115200-baud UART serial telemetry bridge between the Arduino UNO and ESP32 Dev Module with seamless switching between autonomous navigation and Blynk remote override.',
     ],
     architecturePipeline: [
       {
-        layer: 'Sensing & Spatial Sweep Loop (Arduino UNO)',
-        specification: 'HC-SR04 Ultrasonic · SG90 Servo Gimbal · Hardware Timers',
-        detail: 'Samples microsecond echo pulse widths across discrete angular sectors to detect obstacles and compute clearance vectors.',
+        layer: 'Multi-Sensor & Actuation Loop (Arduino UNO)',
+        specification: 'L298N Driver · 4x IR · 2x Ultrasonic · Servo Gimbal',
+        detail: 'Executes real-time PWM motor actuation via the L298N driver while sampling 4 IR proximity channels and 2 ultrasonic distance sensors across a servo-actuated sweep.',
       },
       {
         layer: 'Inter-MCU Serial Telemetry Bridge',
-        specification: '115200 Baud UART · Framed Checksum Packets',
-        detail: 'Streams sensor sweep frames, wheel actuation states, and fault flags from the ATmega328P to the ESP32 dual-core SoC.',
+        specification: '115200 Baud UART · Framed Serial Packets',
+        detail: 'Streams obstacle distance vectors, IR perimeter flags, and L298N drive states between the Arduino UNO and ESP32 Dev Module.',
       },
       {
-        layer: 'Autonomous Reactive Pathing & Telemetry Sink (ESP32)',
-        specification: 'FreeRTOS Tasks · WebSocket / Serial Telemetry Stream',
-        detail: 'Broadcasts real-time polar radar sweeps and kinematics telemetry while supporting remote manual override commands.',
+        layer: 'Wireless Telemetry & Remote Override (ESP32 Dev Module)',
+        specification: 'ESP32 Wi-Fi · Blynk IoT Telemetry & Control',
+        detail: 'Bridges live rover telemetry to the Blynk dashboard and relays low-latency manual directional or mode-switch commands back to the UNO.',
       },
     ],
     metricLabel: 'Control Topology',
-    metricValue: 'UNO Real-Time + ESP32 Telemetry',
-    githubUrl: 'https://github.com/ujjwaltyagi/esp32-arduino-telemetry-rover',
-    liveUrl: 'https://github.com/ujjwaltyagi/esp32-arduino-telemetry-rover#telemetry-architecture',
-    verificationNote: 'Hardware-tested dual-MCU UART framing with autonomous obstacle avoidance.',
+    metricValue: 'UNO + ESP32 · L298N & Blynk',
+    githubUrl: 'https://github.com/notujjwal-kiet',
+    verificationNote: 'Hardware-integrated dual-MCU rover with L298N drive, 4x IR, 2x Ultrasonic, servo gimbal, and Blynk control.',
     terminalSnippet: {
-      header: 'ttyUSB0 :: 115200 8N1 [UNO -> ESP32]',
+      header: 'walle_rover :: 115200 UART [UNO <-> ESP32]',
       lines: [
-        { label: 'FRAME_HDR', value: '0xAA 0x55 | SEQ #04829 | CRC 0x7F' },
-        { label: 'GIMBAL_SWEEP', value: 'θ=015°..165° | d_min=42.8cm @ 90°' },
-        { label: 'KINEMATICS', value: 'PWM_L=210 PWM_R=210 | STATE=CRUISE', accent: true },
-        { label: 'ESP32_UPLINK', value: 'WS_TX 20Hz :: rssi=-54dBm' },
+        { label: 'DRIVE_STAGE', value: 'Arduino UNO -> L298N Dual H-Bridge PWM' },
+        { label: 'SENSOR_ARRAY', value: '4x IR Perimeter + 2x Ultrasonic + Servo' },
+        { label: 'UART_BRIDGE', value: '115200 Baud Framed Telemetry Stream', accent: true },
+        { label: 'ESP32_BLYNK', value: 'ESP32 Dev Module :: Blynk Remote & Auto' },
       ],
     },
   },
@@ -323,7 +327,7 @@ export const SKILL_MATRIX: SkillGroup[] = [
       },
       {
         name: 'PostgreSQL & Supabase',
-        context: 'Normalized schema design, Row-Level Security (RLS), materialized views, indexing',
+        context: 'Normalized schema design, Row-Level Security (RLS), relational views, indexing',
         proficiency: 'Production',
       },
       {
@@ -348,7 +352,7 @@ export const SKILL_MATRIX: SkillGroup[] = [
       },
       {
         name: 'ESP32 & Arduino UNO',
-        context: '115200-baud UART packet framing, I2C/SPI, HC-SR04 ultrasonic arrays, PWM servo actuation',
+        context: '115200-baud UART packet framing, L298N motor drivers, 4x IR & 2x Ultrasonic arrays, Servo gimbal, Blynk IoT',
         proficiency: 'Hardware Builds',
       },
       {
@@ -366,44 +370,45 @@ export const SKILL_MATRIX: SkillGroup[] = [
 ];
 
 export const RESUME_DOCUMENT = `UJJWAL TYAGI
-B.Tech in Computer Science & Engineering (Artificial Intelligence)
+B.Tech in Computer Science & Engineering (Artificial Intelligence) · KIET Deemed to be University
 Email: ujjwaltyagi660@gmail.com
-GitHub: https://github.com/ujjwaltyagi | LinkedIn: https://linkedin.com/in/ujjwaltyagi | LeetCode: https://leetcode.com/u/ujjwaltyagi
+GitHub: https://github.com/notujjwal-kiet | LinkedIn: https://linkedin.com/in/notujjwal-kiet | LeetCode: https://leetcode.com/u/notujjwal-kiet
 
 ================================================================================
 SUMMARY
 ================================================================================
-B.Tech CSE (AI) engineer specializing in Full-Stack Systems, Agentic RAG Pipelines, and Embedded Hardware. Experienced in architecting cryptographic project handover platforms (Chronicle), multi-stage hybrid retrieval research assistants (UDBHAV RAG), developer intelligence platforms (DEVSCOUT), and dual-microcontroller autonomous robotics rovers (Arduino UNO + ESP32).
+B.Tech CSE (AI) undergraduate at KIET Deemed to be University specializing in Full-Stack Systems, Agentic RAG Pipelines, and Embedded Hardware. Experienced in architecting cryptographic project handover platforms (Chronicle), multi-stage hybrid retrieval research assistants (UDBHAV RAG), developer intelligence platforms (DEVSCOUT), and dual-microcontroller autonomous robotics rovers (WALL-E: Arduino UNO + ESP32 Dev Module).
 
 ================================================================================
-FEATURED ENGINEERING PROJECTS
+FEATURED ENGINEERING PROJECTS (2026)
 ================================================================================
-1. CHRONICLE — Project Knowledge & Handover Intelligence Platform
+1. CHRONICLE (2026) — Project Knowledge & Handover Intelligence Platform
    Stack: Next.js, TypeScript, Supabase, PostgreSQL, SHA-256 Verification, Gemini AI
    - Engineered a project continuity platform that prevents context loss during engineering handovers.
-   - Implemented deterministic SHA-256 snapshot verification to guarantee immutable integrity of architectural records and codebase states.
+   - Implemented deterministic SHA-256 canonical snapshot verification to guarantee immutable integrity of architectural records and codebase states.
    - Built structured synthesis pipelines transforming commit histories, ADRs, and operational knowledge into onboarding briefs.
 
-2. UDBHAV RAG RESEARCH ASSISTANT — Agentic Retrieval-Augmented Generation
-   Stack: FastAPI, Python, Hybrid Vector + BM25 Search, Cross-Encoder Reranking
+2. UDBHAV RAG RESEARCH ASSISTANT (2026) — Agentic Retrieval-Augmented Generation
+   Stack: FastAPI, Python, Hybrid Vector + BM25 Search (RRF), Cross-Encoder Reranking
    - Built an agentic technical research assistant performing query decomposition and multi-hop retrieval over complex technical corpora.
    - Combined dense vector embeddings with lexical BM25 via Reciprocal Rank Fusion (RRF) and cross-encoder reranking.
    - Enforced strict claim-to-chunk citation grounding to eliminate unsupported generations.
 
-3. DEVSCOUT — Developer Discovery & Intelligence Platform
-   Stack: React, Next.js, TypeScript, FastAPI, PostgreSQL
+3. DEVSCOUT (2026) — Developer Discovery & Engineering Intelligence Platform
+   Stack: React, Next.js, TypeScript, FastAPI, PostgreSQL | Repo: https://github.com/notujjwal-kiet/DEVSCOUT-V2
    - Architected an engineering intelligence platform evaluating repository topologies, language AST distributions, and shipping cadence.
-   - Designed high-speed faceted discovery interfaces for querying builders by verifiable code artifacts.
+   - Designed faceted discovery interfaces for querying builders by verifiable code artifacts.
 
-4. ESP32 + ARDUINO ROVER — Autonomous Rover & Dual-MCU Serial Telemetry
-   Stack: C++, Arduino UNO, ESP32, UART Serial Bridge (115200 baud), HC-SR04 Ultrasonic, Servo Gimbal
-   - Built an autonomous obstacle-avoiding rover using a split-controller architecture: Arduino UNO for hard real-time PWM motor actuation and ultrasonic timing, paired with an ESP32 over framed UART for real-time telemetry streaming.
-   - Programmed a 180-degree servo-mounted ultrasonic scanner to construct local polar clearance maps prior to path execution.
+4. WALL-E (2026) — Dual-MCU Autonomous Rover & Telemetry System
+   Stack: Embedded C++, Arduino UNO, ESP32 Dev Module, L298N Motor Driver, 4x IR Sensors, 2x Ultrasonic Sensors, Servo Gimbal, Blynk IoT
+   - Built a dual-microcontroller autonomous rover pairing an Arduino UNO real-time actuation controller with an ESP32 Dev Module over a 115200-baud UART serial bridge.
+   - Integrated an L298N dual H-bridge motor driver, 4 infrared perimeter sensors, 2 ultrasonic distance sensors, and a servo-mounted scanning gimbal for obstacle avoidance.
+   - Configured the ESP32 Dev Module with Blynk wireless telemetry and remote override control.
 
 ================================================================================
 TECHNICAL SKILLS
 ================================================================================
 - AI/ML & RAG: Agentic RAG, Hybrid Search (Dense + BM25 RRF), Cross-Encoder Reranking, LLM Orchestration, Vector Databases, Python
 - Full-Stack & Mobile: FastAPI, Next.js, React, TypeScript, Flutter, PostgreSQL, Supabase, REST & Streaming SSE APIs
-- Systems & Embedded: C++, Linux, Docker, ESP32, Arduino UNO, UART/I2C/SPI Serial Telemetry, PWM & Sensor Integration
+- Systems & Embedded: C++, Linux, Docker, ESP32 Dev Module, Arduino UNO, L298N, UART Serial Telemetry, Blynk IoT
 `;

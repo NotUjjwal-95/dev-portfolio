@@ -39,7 +39,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
             <div className="text-xs font-mono text-zinc-400 mb-2">
               <span>Featured Engineering Builds</span>
               <span aria-hidden="true"> · </span>
-              <span className="tabular-nums">2025 – 2026</span>
+              <span className="tabular-nums">2026</span>
             </div>
             <h2
               className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100"
@@ -197,33 +197,39 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
                   </div>
                 </div>
 
-                {/* Card Footer */}
+                {/* Card Footer — Conditionally render GitHub / Live Demo links only when defined */}
                 <div className="px-6 sm:px-7 py-3.5 bg-zinc-950 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-4">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Repository</span>
-                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>Repository</span>
+                        <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                      </a>
+                    )}
 
-                    <span aria-hidden="true" className="text-zinc-700">
-                      /
-                    </span>
+                    {project.githubUrl && project.liveUrl && (
+                      <span aria-hidden="true" className="text-zinc-700">
+                        /
+                      </span>
+                    )}
 
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>Live / Docs</span>
-                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                      </a>
+                    )}
                   </div>
 
                   <button

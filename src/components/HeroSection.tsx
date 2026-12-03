@@ -1,55 +1,40 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Code2, Download, FileText, Github, Linkedin } from 'lucide-react';
-import { PROFILE_DATA, RESUME_DOCUMENT } from '../data/portfolioData';
+import { PROFILE_DATA } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onOpenResumeModal: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) => {
-  const [downloadedNotice, setDownloadedNotice] = useState(false);
   const [activeLayer, setActiveLayer] = useState<'rag' | 'state' | 'embedded'>('state');
-
-  const handleDownloadResume = () => {
-    const blob = new Blob([RESUME_DOCUMENT], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Ujjwal_Tyagi_Resume.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    setDownloadedNotice(true);
-    setTimeout(() => setDownloadedNotice(false), 2500);
-  };
 
   const layerDetails = {
     state: {
       title: 'Chronicle · SHA-256 Handover Graph',
-      spec: 'Next.js · TypeScript · Supabase RLS · Deterministic Digest',
+      spec: 'Next.js · TypeScript · Supabase RLS · Canonical Digest',
       lines: [
-        'canonical_tree  :: 142 ADR nodes + 38 schema specs',
-        'sha256_verify   :: 8f9d2a7c...e41b09c3 [VERIFIED]',
-        'rls_isolation   :: multi-tenant policy enforced',
+        'canonical_tree  :: Normalized ADR + repository state tree',
+        'sha256_verify   :: Deterministic snapshot digest verification',
+        'rls_isolation   :: Supabase PostgreSQL tenant policy enforced',
       ],
     },
     rag: {
       title: 'UDBHAV · Multi-Hop Agentic RAG',
       spec: 'FastAPI · Python · Dense + BM25 RRF · Cross-Encoder',
       lines: [
-        'query_planner   :: 3 parallel sub-queries decomposed',
-        'hybrid_fusion   :: RRF(k=60) + ms-marco-MiniLM rerank',
-        'citation_guard  :: 100% claim-to-chunk verification',
+        'query_planner   :: Multi-hop parallel sub-query decomposition',
+        'hybrid_fusion   :: Reciprocal Rank Fusion + Cross-Encoder',
+        'citation_guard  :: Strict claim-to-chunk source grounding',
       ],
     },
     embedded: {
-      title: 'Rover · Dual-MCU Serial Telemetry',
-      spec: 'Embedded C++ · Arduino UNO + ESP32 · 115200 8N1 UART',
+      title: 'WALL-E · Dual-MCU Autonomous Rover',
+      spec: 'Arduino UNO + ESP32 Dev Module · L298N · Blynk IoT',
       lines: [
-        'uno_control     :: HC-SR04 echo timer + 4WD PWM loop',
-        'uart_bridge     :: 0xAA 0x55 framed packets @ 115200',
-        'esp32_uplink    :: 180° servo radar stream @ 20Hz',
+        'uno_actuation   :: L298N drive + 4x IR + 2x Ultrasonic + Servo',
+        'uart_bridge     :: 115200 baud framed inter-MCU serial link',
+        'esp32_blynk     :: Wireless telemetry & remote control override',
       ],
     },
   };
@@ -64,13 +49,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
             <div>
               {/* Unboxed Monospace Kicker */}
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400 mb-5">
-                <span className="text-zinc-100 font-medium">B.Tech CSE (AI)</span>
+                <span className="text-zinc-100 font-medium">KIET Deemed to be University</span>
                 <span aria-hidden="true">·</span>
-                <span>Full-Stack</span>
+                <span>B.Tech CSE (AI)</span>
                 <span aria-hidden="true">·</span>
-                <span>AI Agents &amp; RAG</span>
-                <span aria-hidden="true">·</span>
-                <span>Embedded Systems</span>
+                <span>Full-Stack, RAG &amp; Embedded</span>
               </div>
 
               <h1
@@ -81,10 +64,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
               </h1>
 
               <p
-                className="text-base sm:text-lg font-medium text-zinc-300 leading-snug mb-4"
+                className="text-base sm:text-lg font-medium text-zinc-300 leading-snug mb-2"
                 style={{ textWrap: 'balance' }}
               >
                 {PROFILE_DATA.headline}
+              </p>
+
+              <p className="text-xs font-mono text-zinc-400 mb-4">
+                {PROFILE_DATA.degree}
               </p>
 
               <p className="text-sm sm:text-[15px] text-zinc-400 leading-relaxed max-w-[64ch] mb-8">
@@ -104,14 +91,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
                   <span>View Resume</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleDownloadResume}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                <a
+                  href="/Ujjwal_Tyagi_Resume.pdf"
+                  download="Ujjwal_Tyagi_Resume.pdf"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-[#27272a] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
                   <Download className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>{downloadedNotice ? 'Resume Downloaded' : 'Download CV (.txt)'}</span>
-                </button>
+                  <span>Download Resume (.pdf)</span>
+                </a>
 
                 <a
                   href={PROFILE_DATA.links.github}
@@ -149,7 +136,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
             </div>
           </div>
 
-          {/* Right Column: Interactive SVG Architecture & Telemetry Console (Zero Heavy JPEGs) */}
+          {/* Right Column: Interactive SVG Architecture & Telemetry Console */}
           <div className="lg:col-span-5 bg-[#09090b] border border-[#27272a] rounded-xl p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#27272a]">
@@ -161,7 +148,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
                     [
                       { id: 'state', label: 'Chronicle' },
                       { id: 'rag', label: 'UDBHAV' },
-                      { id: 'embedded', label: 'ESP32/UNO' },
+                      { id: 'embedded', label: 'WALL-E' },
                     ] as const
                   ).map((tab) => (
                     <button
@@ -236,7 +223,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResumeModal }) =
                     strokeWidth="1.2"
                   />
                   <text x="24" y="123" fill="#fafafa" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-                    L1 · Embedded Telemetry (C++ · ESP32 · Arduino UNO · 115200 UART)
+                    L1 · WALL-E Rover (UNO + ESP32 · L298N · 4x IR · 2x Ultrasonic)
                   </text>
                 </svg>
               </div>
